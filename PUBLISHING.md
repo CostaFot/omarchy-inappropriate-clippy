@@ -1,5 +1,14 @@
 # Publishing to the Omarchy plugin marketplace
 
+**Status 2026-12-04: no Verify request is open and none is planned.**
+HANCORE-linux closed #14282 as not planned on 2026-12-04 over the bundled
+assets (Microsoft's Clippy sprites, the Rubick sample, four unsourced
+sounds). Costa keeps them as they are and won't refile. The listing keeps
+the verified `d61ab1b` (v1.49.2) snapshot with the "update unverified"
+badge. `omarchy plugin add` clones `main`, so new installs get the latest
+release. A release is still push + tag + GitHub release with `main` on
+the tag, but no Verify issue follows it. Everything below is the history.
+
 Written 2026-08-28. Status: **listed since 2026-08-30** (#3395,
 `approved-and-verified` by HANCORE-linux; snapshot pinned at `6980662` =
 v1.40.11), re-snapshotted at `d61ab1b` = v1.49.2 by **#3903**
@@ -874,3 +883,10 @@ Marketplace repo: https://github.com/omacom/omarchy-plugin-marketplace
   cache cap, SIGTERM per replaced line), with no memory or CPU cap. If
   this stays blocked, the cheap moves are CC0 sounds, an opt-in
   graveyard, and a `systemd-run --user` scope with MemoryMax.
+- 2026-12-04: **#14282 closed as not planned** by HANCORE-linux (05:54
+  UTC): more than seven days without a resolving update on the asset
+  authorization. Reopen or file afresh once the assets are replaced,
+  removed or permitted. The 11-16 reply changed no code, so it didn't
+  count. Costa's call the same day: keep the sprites, the voice and the
+  sounds, and file nothing. The listing stays at the `d61ab1b` snapshot,
+  unverified for anything later.
