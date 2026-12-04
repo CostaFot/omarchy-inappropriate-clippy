@@ -6,8 +6,10 @@ assets (Microsoft's Clippy sprites, the Rubick sample, four unsourced
 sounds). Costa keeps them as they are and won't refile. The listing keeps
 the verified `d61ab1b` (v1.49.2) snapshot with the "update unverified"
 badge. `omarchy plugin add` clones `main`, so new installs get the latest
-release. A release is still push + tag + GitHub release with `main` on
-the tag, but no Verify issue follows it. Everything below is the history.
+release. Work is committed on `main` now (the `next` branch is gone), and
+a release is bump + tag + push + GitHub release with no Verify issue. A
+push to `main` reaches new installs and rebuilds the Pages docs, so push
+what is ready to ship. Everything below is the history.
 
 Written 2026-08-28. Status: **listed since 2026-08-30** (#3395,
 `approved-and-verified` by HANCORE-linux; snapshot pinned at `6980662` =
@@ -157,15 +159,14 @@ Marketplace repo: https://github.com/omacom/omarchy-plugin-marketplace
    (2026-11-02, dozens of issues in one run, #6429 among them), and
    GitHub won't let the author reopen it. Reply inside the week, even
    if the release isn't ready.
-6. **`main` is the marketplace.** Local and remote `main` sit exactly on
-   the last release tag and move only at release time; everything in
-   between is committed on the `next` branch (pushed freely — the
-   marketplace reads only the default branch). A release is: merge
-   `next` into `main`, bump `manifest.json`, tag, push `main`, `gh
-   release create`, then file the Verify issue at that HEAD at once.
-   If a fix lands while a Verify issue is still unreviewed, prefer
-   retargeting it (edit the body's Target commit) over pushing after
-   approval.
+6. **`main` is the marketplace.** `omarchy plugin add` clones the
+   default branch and GitHub Pages builds `docs/` from it, so a push to
+   `main` ships. Since 2026-12-04 work is committed on `main` directly;
+   the `next` branch and the Verify step are gone. Push when it's ready
+   to ship. A release is: bump `manifest.json`, tag, push `main`, `gh
+   release create`. Before that, `main` sat on the last release tag and
+   work went on `next`, because any push flipped the listing to "Update
+   unverified" until the next Verify approval.
 
 ## Prior art to copy from
 
@@ -289,11 +290,9 @@ Marketplace repo: https://github.com/omacom/omarchy-plugin-marketplace
 
 - Add the marketplace URL to the README install section (autoduck's
   README does not, but it's the obvious place) and to `docs/index.md`.
-- On each release: merge `next` into `main`, bump `manifest.json`
-  version, tag, push, `gh release create`, then the Verify issue with
-  the full 40-char SHA — in one sitting, since the listing reads
-  "Update unverified" from the push until the approval. Record the
-  issue numbers here.
+- On each release: bump `manifest.json` version, tag, push, `gh
+  release create`. No Verify issue since 2026-12-04 (see the status at
+  the top).
 
 ## Submission log
 

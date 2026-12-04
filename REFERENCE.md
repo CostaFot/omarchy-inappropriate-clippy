@@ -1516,11 +1516,13 @@ reading — widget avoidance back on 4.0.3, hand-checked on the box first
 (COS-162), and v1.52.0 the same day — so `main` now sits on the v1.52.0
 tag. The listing serves the v1.49.2 snapshot and reads "update
 unverified" until the post-fix release is verified.
-Branch rule (2026-09-04): `main` sits on the last release tag and moves
-only at release time, because the marketplace badge follows HEAD of
-`main` and any newer push — docs included — shows the listing as
-"Update unverified" until the next Verify issue is approved; all work in
-between goes on the `next` branch, pushed freely. `PUBLISHING.md`
+Branch rule (2026-12-04): work is committed on `main`; the `next`
+branch is gone. `omarchy plugin add` clones `main` and Pages builds
+`docs/` from it, so push what is ready to ship. No Verify request
+follows a release: #14282 was closed over the bundled assets, and Costa
+keeps them. From 2026-09-04 until then, `main` sat on the last release
+tag and work went on `next`, because any push flipped the marketplace
+badge to "Update unverified". `PUBLISHING.md`
 has the flow, the submission log and the remaining gaps. Future work:
 the board. How we got here: `git log`.
 
