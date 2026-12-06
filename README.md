@@ -16,6 +16,9 @@ and verb; `omarchy-shell costafot.clippy help`.
 
 ## (Ab)Using him
 
+<!-- shot: rendered scene, not a screen recording: the real sprite sheet and lines from quotes.json, stepped frame by frame in headless Chrome (blog repo, npm run showcase -- clippy --gif), 800x450, 15 fps, 27 s loop -->
+<img src="assets/screenshots/showcase.gif" width="700" alt="It looks like you're pretending to work. Would you like help with that?">
+
 | Do | He |
 |---|---|
 | Nothing | paces, and drops a line every 1.5–7 minutes |

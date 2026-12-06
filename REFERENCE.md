@@ -34,7 +34,11 @@ v1.40.11 an AI-generated illustration — Clippy on a deckchair on a thin
 bar, the `comeback` line "Reports of my death were, frankly, your fault."
 in the bubble, text rendered by the generator, Lanczos-scaled from a
 1376×768 Gemini output — replacing the bar-strip-on-a-gradient card;
-the prompt is in the v1.40.11 commit message), install, the mouse table, a short section per
+the prompt is in the v1.40.11 commit message), install, the mouse table
+under `showcase.gif` (a rendered 800×450 scene, not a recording: the real
+sprites and quotes.json lines stepped in headless Chrome by the blog repo's
+`npm run showcase -- clippy --gif`; rerender it there if the lines in it
+leave quotes.json), a short section per
 big feature (1-3 sentence paragraphs, a screenshot under
 `assets/screenshots/` with a `<!-- shot: … -->` comment saying how it
 was captured — 1400×260 bar-strip crops of a `grim` at monitor scale
