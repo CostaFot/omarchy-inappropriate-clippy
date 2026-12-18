@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.55.4
+
+- His bubble, his menu and his gravestone read the theme's colours as `Commons.Color` now. Qt 6.12, which Omarchy 4.5 and later ship, has a `Color` type of its own that can stand in front of the theme's, and the plugin marketplace marked him "needs fixes" for it. Nothing changes on screen.
+- He no longer asks the shell for its lock and idle services. Since Omarchy 4.0.3 a plugin only gets its own, so both came back empty, and he has been asking the shell over IPC every ten seconds instead. That is the only way he asks now. The marketplace marked him "needs fixes" for these lookups too. On Omarchy 4.0.2 and older he notices the lock screen at that next ten-second check rather than at once.
+
 ## v1.55.3
 
 - **A clone voice set up before v1.54.3 is stopped whole now, not just its daemon.** v1.55.2 stopped the old daemon but left the old `speak-clone` able to run, and one from before v1.54.1 sends the line and your sample's path to whatever holds its socket without checking who that is. With no `$XDG_RUNTIME_DIR`, that socket is at a fixed path in `/tmp` another account could claim first. He stops both now, and those clones leave the picker, until you rerun `scripts/setup-voice --clone`. Your journal says so on every start.
