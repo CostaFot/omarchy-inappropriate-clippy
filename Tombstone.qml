@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 
 // A little headstone where he died, up until the respawn. It joins the
 // window's input mask only while shown, and it parks in a widget gap, so
@@ -50,8 +51,8 @@ Item {
     topRightRadius: width / 2
     bottomLeftRadius: 2
     bottomRightRadius: 2
-    color: Color.tooltip.background
-    border.color: Color.tooltip.border
+    color: Commons.Color.tooltip.background
+    border.color: Commons.Color.tooltip.border
     border.width: 1
 
     // The engraving: the bar icon's paperclip over RIP. Squint-sized at the
@@ -63,7 +64,7 @@ Item {
         textFormat: Text.PlainText
         anchors.horizontalCenter: parent.horizontalCenter
         text: "󰏢"
-        color: Color.tooltip.text
+        color: Commons.Color.tooltip.text
         opacity: 0.85
         font.family: Style.font.family
         font.pixelSize: Math.max(7, Math.round(root.stoneH * 0.34))
@@ -72,7 +73,7 @@ Item {
         textFormat: Text.PlainText
         anchors.horizontalCenter: parent.horizontalCenter
         text: "RIP"
-        color: Color.tooltip.text
+        color: Commons.Color.tooltip.text
         opacity: 0.85
         font.family: Style.font.family
         font.pixelSize: Math.max(5, Math.round(root.stoneH * 0.2))
@@ -88,7 +89,7 @@ Item {
     width: root.width
     height: root.moundH
     radius: root.moundH / 2
-    color: Color.tooltip.border
+    color: Commons.Color.tooltip.border
   }
 
   MouseArea {

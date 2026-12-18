@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 
 // Speech bubble with a tail pointing at Clippy. The tail is a rotated square
 // drawn *behind* the body so only its outer edges (and border) show.
@@ -17,7 +18,7 @@ Item {
   // An agent line: accent border and a sparkle in the corner. Book lines
   // stay plain.
   property bool ai: false
-  readonly property color borderColor: ai ? Color.accent : Color.tooltip.border
+  readonly property color borderColor: ai ? Commons.Color.accent : Commons.Color.tooltip.border
   readonly property int tailSize: 7
   readonly property int pad: 8
 
@@ -53,7 +54,7 @@ Item {
     rotation: 45
     x: root.tailLeft
     y: root.above ? body.height - root.tailSize : 0
-    color: Color.tooltip.background
+    color: Commons.Color.tooltip.background
     border.color: root.borderColor
     border.width: 1
     antialiasing: true
@@ -66,7 +67,7 @@ Item {
     rotation: 45
     x: tail.x + 1.5
     y: tail.y + 1.5
-    color: Color.tooltip.background
+    color: Commons.Color.tooltip.background
     antialiasing: true
   }
 
@@ -77,7 +78,7 @@ Item {
     width: label.width + root.pad * 2 + (root.ai ? badge.width + 4 : 0)
     height: label.height + root.pad * 2
     radius: Math.max(2, Style.cornerRadius)
-    color: Color.tooltip.background
+    color: Commons.Color.tooltip.background
     border.color: root.borderColor
     border.width: 1
 
@@ -89,7 +90,7 @@ Item {
       width: Math.min(metrics.implicitWidth, root.maxWidth)
       wrapMode: Text.WordWrap
       text: root.text
-      color: Color.tooltip.text
+      color: Commons.Color.tooltip.text
       font.family: Style.font.family
       font.pixelSize: Style.font.body
     }
@@ -102,7 +103,7 @@ Item {
       x: body.width - root.pad - width + 2
       y: root.pad - 1
       text: "󰙴"
-      color: Color.accent
+      color: Commons.Color.accent
       font.family: Style.font.family
       font.pixelSize: Style.font.caption
     }

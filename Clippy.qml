@@ -652,24 +652,22 @@ Item {
   // cycle is on (screensaver up, lock on its way; our layer is Overlay, so
   // he'd otherwise pace across the screensaver), or every screen is off. No
   // walking, no lines, no agent calls. Lock and idle are the shell's own
-  // services (`plugins/lock`, `plugins/services/idle`), live properties via
-  // `serviceFor`, which re-evaluates as services register. DPMS has no
+  // services (`plugins/lock`, `plugins/services/idle`), and a third-party
+  // plugin can't hold them: since omarchy 4.0.3 `serviceFor` answers only
+  // for our own id (4.5 and 4.6 too), and the marketplace blocks asking for
+  // another. The shell's IPC still answers: `lock isLocked` with true/false
+  // and `idle status` with a JSON whose inIdleCycle is the
+  // screensaver-then-lock cycle — the same two calls its own idle service
+  // makes. `awayProbe` asks on the dpmsPoll cadence: one bash fork every
+  // 10 s, 2 s while asleep. A shell that isn't answering prints nothing
+  // (stderr dropped), which reads as not locked, not idle. DPMS has no
   // Hyprland event, so `dpmsPoll` asks the monitor list over the socket.
   // `pauseWhenAway: false` keeps him going regardless.
   readonly property bool pauseWhenAway: setting("pauseWhenAway", true) !== false
-  readonly property var lockService: shell && typeof shell.serviceFor === "function" ? shell.serviceFor("omarchy.lock") : null
-  readonly property var idleService: shell && typeof shell.serviceFor === "function" ? shell.serviceFor("omarchy.idle") : null
-  // omarchy ≥ 4.0.3 scopes `serviceFor` to our own id, so both of those
-  // are null there (4.0.4 too). The shell's IPC still answers: `lock
-  // isLocked` with true/false and `idle status` with a JSON whose
-  // inIdleCycle is the screensaver-then-lock cycle — the same two calls its
-  // own idle service makes. `awayProbe` asks on the dpmsPoll cadence: one
-  // bash fork every 10 s, 2 s while asleep. A shell that isn't answering
-  // prints nothing (stderr dropped), which reads as not locked, not idle.
   property bool probedLocked: false
   property bool probedIdle: false
-  readonly property bool sessionLocked: !!(lockService && lockService.locked === true) || probedLocked
-  readonly property bool userIdle: !!(idleService && idleService.idledThisCycle === true) || probedIdle
+  readonly property bool sessionLocked: probedLocked
+  readonly property bool userIdle: probedIdle
   Process {
     id: awayProbe
     command: ["bash", "-c", "l=$(omarchy-shell lock isLocked 2>/dev/null); s=$(omarchy-shell idle status 2>/dev/null); printf '%s %s' \"$l\" \"$([[ $s == *'\"inIdleCycle\":true'* ]] && echo true || echo false)\""]
@@ -703,8 +701,7 @@ Item {
     running: root.pauseWhenAway
     onTriggered: {
       Hyprland.refreshMonitors()
-      // Only where the bindings can't answer (the facade); on ≤ 4.0.2 they do.
-      if (!(root.lockService && root.idleService) && !awayProbe.running) awayProbe.running = true
+      if (!awayProbe.running) awayProbe.running = true
     }
   }
   // Unlock turns the screens back on; don't wait a poll to notice.

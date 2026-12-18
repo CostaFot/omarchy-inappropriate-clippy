@@ -356,28 +356,31 @@ Design rules that outrank any single feature:
     joke. Templated lines are skipped by warm-voice, so on a clone
     they synthesize at say-time (~2-5 s), like `{away}` lines.
   - `asleep` (`pauseWhenAway`, default true): he stops while nobody can
-    see him. Three sources, all bindings:
-    `shell.serviceFor("omarchy.lock").locked`,
-    `shell.serviceFor("omarchy.idle").idledThisCycle` (the screensaver is
-    a fullscreen *window* and our layer is Overlay, so without this he'd
-    walk on top of it), and `screensOff` = every non-disabled
-    `Hyprland.monitors` entry has `lastIpcObject.dpmsStatus === false`.
-    Hyprland has no DPMS event, so `dpmsPoll` calls
-    `Hyprland.refreshMonitors()` (socket, no fork) every 10 s, 2 s while
-    off, and unlock/idle-end refresh at once. `serviceFor` works as a
-    binding because the shell reassigns `_services` on registration — but
-    only on omarchy ≤ 4.0.2: 4.0.3's facade scopes `serviceFor` to the
-    caller's OWN plugin id, so both lookups return null there (4.0.4 too;
-    `firstPartyServiceFor` hands idle only to a `bar` kind, and even that
-    proxy carries no lock or idle-cycle state). So when either lookup is
-    null, `awayProbe` asks the shell over its own IPC on the dpmsPoll
-    tick: `omarchy-shell lock isLocked` (true/false) and `idle status`
-    (JSON, `inIdleCycle`), the same calls the shell's idle service makes,
-    into `probedLocked` and `probedIdle`, OR-ed into
-    `sessionLocked`/`userIdle`. One bash fork per tick there, none where
-    the bindings answer, stderr dropped: a shell that isn't answering
-    prints nothing, which reads as not locked (`-q` would swallow the
-    answer too, it silences stdout as well as failures).
+    see him. Three sources: the session is locked, the shell's idle cycle
+    is on (the screensaver is a fullscreen *window* and our layer is
+    Overlay, so without this he'd walk on top of it), and `screensOff` =
+    every non-disabled `Hyprland.monitors` entry has
+    `lastIpcObject.dpmsStatus === false`. Hyprland has no DPMS event, so
+    `dpmsPoll` calls `Hyprland.refreshMonitors()` (socket, no fork) every
+    10 s, 2 s while off, and unlock/idle-end refresh at once. Lock and
+    idle come from `awayProbe`, which asks the shell over its own IPC on
+    the dpmsPoll tick: `omarchy-shell lock isLocked` (true/false) and
+    `idle status` (JSON, `inIdleCycle`), the same calls the shell's idle
+    service makes, into `probedLocked` and `probedIdle`, which are
+    `sessionLocked`/`userIdle`. One bash fork per tick, stderr dropped: a
+    shell that isn't answering prints nothing, which reads as not locked
+    (`-q` would swallow the answer too, it silences stdout as well as
+    failures). Up to v1.55.3 he also bound
+    `shell.serviceFor("omarchy.lock").locked` and
+    `shell.serviceFor("omarchy.idle").idledThisCycle` and only probed when
+    either was null. They were null on every host since omarchy 4.0.3,
+    whose facade scopes `serviceFor` to the caller's OWN plugin id
+    (`pluginServiceFor` in 4.6's `shell.qml` still does), and the
+    marketplace's compat check flags any `serviceFor("omarchy.…")` from a
+    plugin that isn't a full bar as `third-party-service-restricted`, so
+    v1.55.4 dropped them. Don't add them back. `firstPartyServiceFor`
+    hands idle only to a `bar` kind, and even that proxy carries no lock
+    or idle-cycle state.
     `fallAsleep()` stops walk/brain/quote/bubble/drag timers, stops the
     sprite and drops the bubble (idle/walking/talking only;
     dying/reviving finish on their own); `shown` hides the window.
@@ -535,7 +538,7 @@ Design rules that outrank any single feature:
   outline, borderless one on top to hide the body's border across the
   join. `ai: true` (set by `say(text, anim, ai)`; `nextQuote()` tags
   agent lines) is the "this came from the agent" dress: border in
-  `Color.accent` and a nf-md-creation sparkle (U+F0674, literal in the
+  `Commons.Color.accent` and a nf-md-creation sparkle (U+F0674, literal in the
   file) in the top-right. `silent` (4th `say()` arg) rides on the
   instance because the voice watches the bubble, not the say paths;
   slaps set it and `slapSoundDone()` clears it when the crack ends. The
@@ -1343,6 +1346,13 @@ stays free text — IPC and agent only.
 - `node tests/voice-names.mjs` is the regression for a voice file's name
   carrying a command (#6429): a fake HOME, the real voice-scan, the real
   builders cut out of Clippy.qml, and bash running the old strings.
+- `node tests/marketplace-compat.mjs` is the regression for the
+  marketplace's "needs fixes" flag (v1.55.4): no bare `Color.*` and no
+  `serviceFor("omarchy.…")` in any QML file, each check first run on
+  lines that must and must not trip it. The marketplace's own rules are
+  `checkQmlCompatibility` in its `site/assets/js/compat-check.js`;
+  `omarchyCompat` in its `catalog.json` is those rules run on `main`'s
+  HEAD, and any `error` there reads "needs fixes".
 - Test harnesses that worked: widget avoidance = `set restless 1` and
   screenshot pairs against `omarchy-shell shell debugBarGeometry` (same
   coordinate space as stage x) — his exact x comes out of a `grim` with
@@ -1402,6 +1412,13 @@ stays free text — IPC and agent only.
   lines while the menu footer shows the graveyard's reply. No string in
   the plugin uses markup, so it costs nothing; the marketplace's security
   review blocks on a `Text` without it. A new `Text` gets the line too.
+- Theme colours are `Commons.Color.*`, never bare `Color.*` (v1.55.4):
+  every file that colours anything has `import qs.Commons as Commons`
+  next to the plain `import qs.Commons`, the way the shell's own QML
+  does. Qt 6.12 (omarchy 4.5 / 4.6+) has a `Color` type of its own in
+  QtQuick that can shadow the singleton, and the marketplace's compat
+  check marks the listing "needs fixes" (`qt612-unqualified-color`) for
+  a bare one. `Style.*` stays unqualified, as in the shell.
 - Never name a property on any Item-derived object after an Item
   property (`bottom`, `top`, `state`, `scale`…) — "Cannot override FINAL
   property", and the reported line can be stale when the compile is

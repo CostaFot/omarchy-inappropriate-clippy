@@ -13,6 +13,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 import qs.Commons
+import qs.Commons as Commons
 
 PanelWindow {
   id: menu
@@ -68,11 +69,11 @@ PanelWindow {
     readonly property int clearance: menu.clippy ? Math.max(menu.clippy.barSize, menu.clippy.actorHeight) : 26
     readonly property int rowWidth: Style.space(270)
     readonly property real fontSize: Style.font.bodySmall
-    readonly property color fill: Qt.rgba(Color.popups.text.r, Color.popups.text.g, Color.popups.text.b, 0.10)
-    readonly property color selectedFill: Qt.rgba(Color.popups.text.r, Color.popups.text.g, Color.popups.text.b, 0.20)
+    readonly property color fill: Qt.rgba(Commons.Color.popups.text.r, Commons.Color.popups.text.g, Commons.Color.popups.text.b, 0.10)
+    readonly property color selectedFill: Qt.rgba(Commons.Color.popups.text.r, Commons.Color.popups.text.g, Commons.Color.popups.text.b, 0.20)
 
-    color: Color.popups.background
-    border.color: Color.popups.border
+    color: Commons.Color.popups.background
+    border.color: Commons.Color.popups.border
     border.width: 1
     radius: Style.cornerRadius
     width: column.implicitWidth + pad * 2
@@ -90,7 +91,7 @@ PanelWindow {
       Text {
         textFormat: Text.PlainText
         text: "Inappropriate Clippy"
-        color: Color.popups.text
+        color: Commons.Color.popups.text
         opacity: 0.55
         font.family: Style.fontFamily
         font.pixelSize: card.fontSize
@@ -121,7 +122,7 @@ PanelWindow {
           Text {
             textFormat: Text.PlainText
             text: (row.mark !== "" ? row.mark + " " : "") + row.label
-            color: Color.popups.text
+            color: Commons.Color.popups.text
             opacity: row.active ? 1.0 : 0.75
             font.family: Style.fontFamily
             font.pixelSize: card.fontSize
@@ -130,7 +131,7 @@ PanelWindow {
             textFormat: Text.PlainText
             visible: row.hint !== ""
             text: row.hint
-            color: Color.popups.text
+            color: Commons.Color.popups.text
             opacity: 0.45
             font.family: Style.fontFamily
             font.pixelSize: card.fontSize - 2
@@ -158,7 +159,7 @@ PanelWindow {
           x: Style.space(8)
           y: Style.space(4)
           text: choice.label
-          color: Color.popups.text
+          color: Commons.Color.popups.text
           opacity: 0.55
           font.family: Style.fontFamily
           font.pixelSize: card.fontSize
@@ -184,13 +185,13 @@ PanelWindow {
               radius: Style.cornerRadius
               color: selected ? card.selectedFill : (chipHover.hovered ? card.fill : "transparent")
               border.width: 1
-              border.color: Color.popups.border
+              border.color: Commons.Color.popups.border
               Text {
                 textFormat: Text.PlainText
                 id: chipText
                 anchors.centerIn: parent
                 text: chip.modelData.label
-                color: Color.popups.text
+                color: Commons.Color.popups.text
                 opacity: chip.selected ? 1.0 : 0.7
                 font.family: Style.fontFamily
                 font.pixelSize: card.fontSize
@@ -204,7 +205,7 @@ PanelWindow {
 
       component Divider: Rectangle {
         width: card.rowWidth; height: 1
-        color: Color.popups.border; opacity: 0.4
+        color: Commons.Color.popups.border; opacity: 0.4
       }
 
       // ---- actions -------------------------------------------------------
@@ -331,7 +332,7 @@ PanelWindow {
           : "as " + (menu.clippy ? menu.clippy.lbAnonHandle : "") + " — set leaderboard <name> to claim a stone (ask your agent)"
         width: card.rowWidth
         wrapMode: Text.WordWrap
-        color: Color.popups.text
+        color: Commons.Color.popups.text
         opacity: 0.45
         font.family: Style.fontFamily
         font.pixelSize: card.fontSize - 2
@@ -359,7 +360,7 @@ PanelWindow {
         readonly property var inv: menu.open && menu.clippy ? menu.clippy.voiceInv : null
         visible: inv !== null && !(inv.kokoro || (inv.gpu && inv.clones.length > 0) || inv.piper.length > 0)
         text: "better voices: docs/voice.md in the plugin dir"
-        color: Color.popups.text
+        color: Commons.Color.popups.text
         opacity: 0.45
         font.family: Style.fontFamily
         font.pixelSize: card.fontSize - 2
@@ -456,7 +457,7 @@ PanelWindow {
         readonly property var lb: menu.clippy ? menu.clippy.lbCache : null
         text: slaps + (slaps === 1 ? " slap" : " slaps") + " · " + kills + (kills === 1 ? " kill" : " kills")
           + (lb && lb.rank ? " · #" + lb.rank + " as " + lb.handle : "")
-        color: Color.popups.text
+        color: Commons.Color.popups.text
         opacity: 0.55
         font.family: Style.fontFamily
         font.pixelSize: card.fontSize
