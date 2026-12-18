@@ -11,6 +11,16 @@ a release is bump + tag + push + GitHub release with no Verify issue. A
 push to `main` reaches new installs and rebuilds the Pages docs, so push
 what is ready to ship. Everything below is the history.
 
+**The compat check (since 2026-12):** the catalog also runs the
+marketplace's Omarchy 4.5 / 4.6+ compatibility rules
+(`checkQmlCompatibility` in its `site/assets/js/compat-check.js`) on
+`main`'s HEAD and publishes the result as `omarchyCompat` in
+`site/catalog.json`. Any `error` there reads "needs fixes", and under its
+QA & Lifecycle Policy a plugin that fails it with no commits for 90 days
+is delisted. A push is the whole fix: no Verify request, no issue. v1.55.4
+cleared the first flag; `node tests/marketplace-compat.mjs` keeps it
+cleared.
+
 Written 2026-08-28. Status: **listed since 2026-08-30** (#3395,
 `approved-and-verified` by HANCORE-linux; snapshot pinned at `6980662` =
 v1.40.11), re-snapshotted at `d61ab1b` = v1.49.2 by **#3903**
@@ -889,3 +899,17 @@ Marketplace repo: https://github.com/omacom/omarchy-plugin-marketplace
   count. Costa's call the same day: keep the sprites, the voice and the
   sounds, and file nothing. The listing stays at the `d61ab1b` snapshot,
   unverified for anything later.
+- 2026-12-18: **the catalog marked the listing "needs fixes"** for Omarchy
+  4.5 / 4.6+ at `5b8095e` (`omarchyCompat`, worked out on `main`'s HEAD):
+  `qt612-unqualified-color` (bare `Color.*` in Bubble.qml and
+  ClippyMenu.qml) and `third-party-service-restricted`
+  (`serviceFor("omarchy.lock")` and `serviceFor("omarchy.idle")` at
+  Clippy.qml:660-661). Delisting under the 90-day rule would have come
+  around 2027-03-06. **v1.55.4** (`a568d0d`, fix in `271bf03`) reads every
+  colour as `Commons.Color.*`, Tombstone.qml's too, and drops the two
+  lookups, null on every host since 4.0.3, so `awayProbe` was already
+  doing the work. The marketplace's own `checkQmlCompatibility` on that
+  tree finds no error, only the vertical-bar warning, which doesn't count.
+  No Verify request and nothing on the marketplace, per the 12-04 call:
+  the flag clears at the next catalog refresh and the badge stays "update
+  unverified". COS-376.
