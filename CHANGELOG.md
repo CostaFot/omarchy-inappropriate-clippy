@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.55.5
+
+- Robot George's install command no longer needs `--ignore-requires-python`. kokoro-onnx 0.7.0 allows Python 3.14, so `scripts/pins/kokoro.txt` pins that version, and the command `scripts/setup-voice` prints (and `docs/voice.md` shows) is a plain hash-checked `pip install`. Nothing else in the lock moved, and the model files are the same two. If he already talks through kokoro, there is nothing to redo.
+
 ## v1.55.4
 
 - His bubble, his menu and his gravestone read the theme's colours as `Commons.Color` now. Qt 6.12, which Omarchy 4.5 and later ship, has a `Color` type of its own that can stand in front of the theme's, and the plugin marketplace marked him "needs fixes" for it. Nothing changes on screen.
